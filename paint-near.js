@@ -1,6 +1,6 @@
-import { INK, TAU, blend, box, cut, fill, glow, grain, hash, hatch, line, nick, noise, random, rgba } from './print.js?v=c3633ec2';
-import { darkGlass, frame } from './frame.js?v=c3633ec2';
-import { portrait } from './cat.js?v=c3633ec2';
+import { INK, TAU, blend, box, cut, fill, glow, grain, hash, hatch, line, nick, noise, random, rgba } from './print.js?v=86015c65';
+import { darkGlass, frame } from './frame.js?v=86015c65';
+import { portrait } from './cat.js?v=86015c65';
 
 /** Снежная шапка: сверху бугры, снизу подтёки. */
 export function cap(ctx, x, y, w, thick, seed = x, color = INK.snow) {

@@ -1,21 +1,21 @@
-import { Sound } from './shared/sound.js?v=c3633ec2';
-import { TodoList } from './shared/list.js?v=c3633ec2';
-import { createSnow } from './snow.js?v=c3633ec2';
-import { compose } from './layout.js?v=c3633ec2';
-import { INK, clamp, glow, hash, nick, random, rgba, sheet } from './print.js?v=c3633ec2';
-import { paintBack, paintSky } from './paint-far.js?v=c3633ec2';
-import { paintBench, paintCar, paintHouses, paintLamps, paintTrees, paintYard } from './paint-near.js?v=c3633ec2';
-import { Rooms, Wall } from './windows.js?v=c3633ec2';
-import { Garland } from './garland.js?v=c3633ec2';
-import { Fireworks, Reflection } from './fireworks.js?v=c3633ec2';
-import { Yard } from './yard.js?v=c3633ec2';
-import { Spruce } from './spruce.js?v=c3633ec2';
-import { Car } from './car.js?v=c3633ec2';
-import { Shop } from './shop.js?v=c3633ec2';
-import { Moon, Troika } from './moon.js?v=c3633ec2';
-import { Clock, untilNewYear } from './clock.js?v=c3633ec2';
-import { Cat } from './cat.js?v=c3633ec2';
-import { Finale } from './finale.js?v=c3633ec2';
+import { Sound } from './shared/sound.js?v=86015c65';
+import { TodoList } from './shared/list.js?v=86015c65';
+import { createSnow } from './snow.js?v=86015c65';
+import { compose } from './layout.js?v=86015c65';
+import { INK, clamp, glow, hash, nick, random, rgba, sheet } from './print.js?v=86015c65';
+import { paintBack, paintSky } from './paint-far.js?v=86015c65';
+import { paintBench, paintCar, paintHouses, paintLamps, paintTrees, paintYard } from './paint-near.js?v=86015c65';
+import { Rooms, Wall } from './windows.js?v=86015c65';
+import { Garland } from './garland.js?v=86015c65';
+import { Fireworks, Reflection } from './fireworks.js?v=86015c65';
+import { Yard } from './yard.js?v=86015c65';
+import { Spruce } from './spruce.js?v=86015c65';
+import { Car } from './car.js?v=86015c65';
+import { Shop } from './shop.js?v=86015c65';
+import { Moon, Troika } from './moon.js?v=86015c65';
+import { Clock, untilNewYear } from './clock.js?v=86015c65';
+import { Cat } from './cat.js?v=86015c65';
+import { Finale } from './finale.js?v=86015c65';
 
 const $ = (id) => document.getElementById(id);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -25,7 +25,7 @@ const SLACK = coarse ? 14 : 5;
 const SHORTEST = 12;
 const LONG_PRESS = 1.5;
 
-const sound = new Sound();
+const sound = new Sound({ renew: coarse });
 const planes = Object.fromEntries(['sky', 'back', 'air', 'front', 'fore'].map((id) => [id, $(id)]));
 const DEPTH = { sky: 1, back: 0.72, air: 0.72, front: 0.3 };
 
@@ -71,7 +71,7 @@ const deeds = new TodoList({
     ['rocket', 'Отправить ракету на Луну'],
     ['moon', 'Разбудить луну'],
     ['gift', 'Открыть подарок с неба'],
-    ['clock', 'Узнать, скоро ли полночь'],
+    ['clock', 'Послушать бой часов'],
     // При "меньше движения" снег неподвижен, и листок без этого не дочеркнуть.
   ].filter(([id]) => !still || !['snowman', 'hit'].includes(id)),
   onAll: celebrate,
@@ -218,8 +218,10 @@ function snowOptions({ rooms }) {
         const w = rooms.at(...inPlane('front', x, y));
         if (!w) {
           const hit = windowAt(x, y);
-          if (hit) wakeFar(hit.far, x);
-          return !!hit;
+          if (!hit) return false;
+          wakeFar(hit.far, x);
+          deeds.done('hit');
+          return true;
         }
         rooms.splat(w, ...inPlane('front', x, y), time);
         sound.tone({ from: 2300, to: 1700, gain: 0.08, decay: 0.09, type: 'triangle' });
@@ -302,13 +304,28 @@ function enter() {
   waiting = false;
   hintAt = time + 1.2;
   gate.classList.add('off');
-  setTimeout(() => { gate.hidden = true; }, 700);
+  setTimeout(() => { if (!waiting) gate.hidden = true; }, 700);
+}
+/** Вернулись на страницу после блокировки: без нажатия новый звук телефон может не дать, тогда снова вход. */
+function comeBack() {
+  if (waiting || !sound.ctx) return;
+  setTimeout(() => {
+    if (document.hidden || waiting) return;
+    if (sound.muted || sound.ctx.state === 'running') { if (finale.running) finale.restart(); return; }
+    waiting = true;
+    if (deeds.sheet.open) deeds.close();
+    $('hint').classList.remove('on');
+    gate.classList.remove('off', 'miss');
+    gate.hidden = false;
+  }, 400);
 }
 gate.addEventListener('click', () => {
   sound.unlock();
   [67, 72, 76, 79, 84].forEach((n, i) => sound.bell(n, 0.4, sound.ctx.currentTime + 0.05 + i * 0.11));
   enter();
-  greetLate();
+  // Праздник начался, пока телефон был заблокирован: со звуком он идёт с первого удара.
+  if (finale.running) finale.restart();
+  else greetLate();
 });
 let gateFrom = null;
 gate.addEventListener('pointerdown', (e) => { gateFrom = [e.clientX, e.clientY]; gate.classList.remove('miss'); });
@@ -499,8 +516,10 @@ function onDown(e) {
 
 function onMove(e) {
   const { clientX: x, clientY: y } = e;
-  view.tx = clamp((x / L.W) * 2 - 1, -1, 1) * -1;
-  view.ty = clamp((y / L.H) * 2 - 1, -1, 1) * -1;
+  if (e.pointerType === 'mouse') {
+    view.tx = clamp((x / L.W) * 2 - 1, -1, 1) * -1;
+    view.ty = clamp((y / L.H) * 2 - 1, -1, 1) * -1;
+  }
   const dt = Math.max(0.008, (e.timeStamp - hover.at) / 1000);
   const vx = (x - hover.x) / dt;
   hover = { x, y, at: e.timeStamp };
@@ -563,7 +582,6 @@ function onUp(e) {
     if (kind === 'sky' && held > LONG_PRESS * 0.6) deeds.done('big');
   }
   act = null;
-  if (e.pointerType !== 'mouse') view.tx = view.ty = 0;
 }
 
 function flip() {
@@ -665,7 +683,8 @@ function advance(dt) {
   }
   const { fireworks, reflection, rooms, wall, garland, yard, clock, spruce, car, shop, moon, troika, live } = scene;
   if (!finale.running) document.body.classList.remove('show');
-  if (!still) {
+  // Под пальцем сцена стоит: на телефоне от едущего фона укачивает.
+  if (!still && !coarse) {
     const k = 1 - Math.exp(-dt * 3.2);
     view.x += (view.tx + Math.sin(time * 0.21) * 0.12 - view.x) * k;
     view.y += (view.ty - view.y) * k;
@@ -735,7 +754,10 @@ addEventListener('resize', onResize);
 addEventListener('contextmenu', (e) => e.preventDefault());
 document.addEventListener('gesturestart', (e) => e.preventDefault());
 document.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
-document.addEventListener('visibilitychange', () => { last = 0; });
+document.addEventListener('visibilitychange', () => {
+  last = 0;
+  if (coarse && !document.hidden) comeBack();
+});
 
 await Promise.race([Promise.all([document.fonts.load('20px Kurale', 'двор'), document.fonts.load('20px "Marck Script"', 'Гастроном')]), new Promise((r) => setTimeout(r, 1500))]);
 build();

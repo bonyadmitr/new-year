@@ -1,4 +1,4 @@
-import { strike } from './bell.js?v=c3633ec2';
+import { strike } from './bell.js?v=86015c65';
 
 const TOLL_RATE = 44100;
 
@@ -48,7 +48,8 @@ export const ORDER = ['yolochka', 'shchedryk', 'jingle', 'night'];
 const hz = (midi) => 440 * 2 ** ((midi - 69) / 12);
 
 export class Sound {
-  constructor() {
+  /** renew: после блокировки телефона создавать звук заново. Старый iPhone оживляет через раз (WebKit 263627). */
+  constructor({ renew = false } = {}) {
     this.muted = false;
     this.music = null;
     this.fireLevel = 0;
@@ -57,6 +58,20 @@ export class Sound {
     setTimeout(async () => { this.toll = await strike(TOLL_RATE); }, 1200);
     // На iPhone право на звук даёт конец касания, а не начало, и не каждый раз: поэтому событий несколько.
     for (const type of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(type, () => this.unlock(), true);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        if (this.ctx) renew ? this.drop() : this.ctx.suspend().catch(() => {});
+      } else if (this.dropped) this.unlock();
+      else this.ctx?.resume().catch(() => {});
+    });
+  }
+
+  drop() {
+    this.stop();
+    this.ctx.close().catch(() => {});
+    this.ctx = this.fireBed = this.tolling = null;
+    this.fireLevel = 0;
+    this.dropped = true;
   }
 
   /** Вызывать внутри нажатия: iOS даёт включить звук только там. */
@@ -74,6 +89,7 @@ export class Sound {
   get ready() { return !!this.ctx; }
 
   build() {
+    this.dropped = false;
     const Ctx = window.AudioContext || window.webkitAudioContext;
     // Без этого переключатель "без звука" на iPhone глушит Web Audio.
     if (navigator.audioSession) navigator.audioSession.type = 'playback';
@@ -108,8 +124,6 @@ export class Sound {
     this.noise = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate);
     const n = this.noise.getChannelData(0);
     for (let i = 0; i < n.length; i++) n[i] = Math.random() * 2 - 1;
-
-    document.addEventListener('visibilitychange', () => (document.hidden ? ctx.suspend() : ctx.resume()).catch(() => {}));
   }
 
   setMuted(on) {

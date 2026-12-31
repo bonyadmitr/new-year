@@ -1,5 +1,5 @@
-import { INK, TAU, clamp, dot, glow, nick, fill } from './print.js?v=c3633ec2';
-import { drawRocket } from './paint-near.js?v=c3633ec2';
+import { INK, TAU, clamp, dot, glow, nick, fill } from './print.js?v=86015c65';
+import { drawRocket } from './paint-near.js?v=86015c65';
 
 const FLIGHT = 4.2;
 /** Высота ракеты на луне в радиусах луны и место посадки: угол от центра. */

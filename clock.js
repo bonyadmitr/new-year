@@ -1,4 +1,4 @@
-import { INK, blend, glow } from './print.js?v=c3633ec2';
+import { INK, blend, glow } from './print.js?v=86015c65';
 
 const SEGMENTS = { 0: 'abcdef', 1: 'bc', 2: 'abged', 3: 'abgcd', 4: 'fgbc', 5: 'afgcd', 6: 'afgedc', 7: 'abc', 8: 'abcdefg', 9: 'abcdfg', '-': 'g', '°': 'abgf', ' ': '' };
 const LIT = '#ff4a35';
