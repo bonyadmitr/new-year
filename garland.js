@@ -1,5 +1,5 @@
-import { INK, TAU, blend, clamp, glow, hash } from './print.js';
-import { bulbSize } from './layout.js';
+import { INK, TAU, blend, clamp, glow, hash } from './print.js?v=c3633ec2';
+import { bulbSize } from './layout.js?v=c3633ec2';
 
 const COLORS = ['#ff5a3c', '#ffc648', '#58c98a', '#6cb8ff'];
 /** В долях этажа: заданная в точках, на маленьком экране она растягивала бы провод до самого табло. */

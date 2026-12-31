@@ -1,21 +1,21 @@
-import { Sound } from './shared/sound.js';
-import { TodoList } from './shared/list.js';
-import { createSnow } from './snow.js';
-import { compose } from './layout.js';
-import { INK, clamp, glow, hash, nick, random, rgba, sheet } from './print.js';
-import { paintBack, paintSky } from './paint-far.js';
-import { paintBench, paintCar, paintHouses, paintLamps, paintTrees, paintYard } from './paint-near.js';
-import { Rooms, Wall } from './windows.js';
-import { Garland } from './garland.js';
-import { Fireworks, Reflection } from './fireworks.js';
-import { Yard } from './yard.js';
-import { Spruce } from './spruce.js';
-import { Car } from './car.js';
-import { Shop } from './shop.js';
-import { Moon, Troika } from './moon.js';
-import { Clock, untilNewYear } from './clock.js';
-import { Cat } from './cat.js';
-import { Finale } from './finale.js';
+import { Sound } from './shared/sound.js?v=c3633ec2';
+import { TodoList } from './shared/list.js?v=c3633ec2';
+import { createSnow } from './snow.js?v=c3633ec2';
+import { compose } from './layout.js?v=c3633ec2';
+import { INK, clamp, glow, hash, nick, random, rgba, sheet } from './print.js?v=c3633ec2';
+import { paintBack, paintSky } from './paint-far.js?v=c3633ec2';
+import { paintBench, paintCar, paintHouses, paintLamps, paintTrees, paintYard } from './paint-near.js?v=c3633ec2';
+import { Rooms, Wall } from './windows.js?v=c3633ec2';
+import { Garland } from './garland.js?v=c3633ec2';
+import { Fireworks, Reflection } from './fireworks.js?v=c3633ec2';
+import { Yard } from './yard.js?v=c3633ec2';
+import { Spruce } from './spruce.js?v=c3633ec2';
+import { Car } from './car.js?v=c3633ec2';
+import { Shop } from './shop.js?v=c3633ec2';
+import { Moon, Troika } from './moon.js?v=c3633ec2';
+import { Clock, untilNewYear } from './clock.js?v=c3633ec2';
+import { Cat } from './cat.js?v=c3633ec2';
+import { Finale } from './finale.js?v=c3633ec2';
 
 const $ = (id) => document.getElementById(id);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -294,6 +294,27 @@ function used(stage) {
   hintStage++;
   hintAt = time + (hintStage === 1 ? 14 : Infinity);
 }
+/** На телефоне двор ждёт одного нажатия: движение пальца iPhone разрешением на звук не считает (WebKit 212117). */
+let waiting = coarse;
+const gate = $('gate');
+function enter() {
+  if (!waiting) return;
+  waiting = false;
+  hintAt = time + 1.2;
+  gate.classList.add('off');
+  setTimeout(() => { gate.hidden = true; }, 700);
+}
+gate.addEventListener('click', () => {
+  sound.unlock();
+  [67, 72, 76, 79, 84].forEach((n, i) => sound.bell(n, 0.4, sound.ctx.currentTime + 0.05 + i * 0.11));
+  enter();
+  greetLate();
+});
+let gateFrom = null;
+gate.addEventListener('pointerdown', (e) => { gateFrom = [e.clientX, e.clientY]; gate.classList.remove('miss'); });
+// Повели пальцем вместо нажатия: листок качнётся, чтобы было видно, что он ждёт.
+gate.addEventListener('pointerup', (e) => { if (gateFrom && Math.hypot(e.clientX - gateFrom[0], e.clientY - gateFrom[1]) > 12) gate.classList.add('miss'); });
+
 let telling = 0;
 /** Ответ на касание встаёт на место подсказки. */
 function tell(text) {
@@ -303,6 +324,7 @@ function tell(text) {
   telling = time + 6;
 }
 function showHint() {
+  if (waiting) return;
   if (telling) {
     if (time < telling && !finale.running) return;
     telling = 0;
@@ -637,6 +659,7 @@ function advance(dt) {
     midnight = nextNewYear();
     remember();
     if (deeds.sheet.open) deeds.close();
+    enter();
     finale.restart();
     scene.clock.fixed = '00:00';
   }
@@ -716,7 +739,8 @@ document.addEventListener('visibilitychange', () => { last = 0; });
 
 await Promise.race([Promise.all([document.fonts.load('20px Kurale', 'двор'), document.fonts.load('20px "Marck Script"', 'Гастроном')]), new Promise((r) => setTimeout(r, 1500))]);
 build();
-greetLate();
+gate.hidden = !waiting;
+if (!waiting) greetLate();
 $('scene').classList.add('ready');
 requestAnimationFrame(tick);
 
