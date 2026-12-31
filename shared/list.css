@@ -1,0 +1,46 @@
+/* Вид задаёт страница: --deeds-font, --deeds-paper, --deeds-line, --deeds-ink, --deeds-pen. */
+.deeds-open {
+  position: fixed; z-index: 55; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 10px);
+  transform: translateX(-50%) rotate(-.6deg);
+  min-height: 44px; width: max-content; max-width: calc(100vw - 32px); padding: 9px 20px 10px; border: 0;
+  background: var(--deeds-paper); color: var(--deeds-ink);
+  font: clamp(17px, 2.3dvh, 22px)/1.15 var(--deeds-font);
+  clip-path: polygon(0 6%, 22% 0, 51% 5%, 78% 1%, 100% 7%, 99.2% 52%, 100% 95%, 74% 100%, 47% 95%, 21% 99%, .8% 94%, .3% 48%);
+  cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none;
+  transition: transform .25s;
+}
+.deeds-open:hover { transform: translateX(-50%) rotate(.4deg) scale(1.04); }
+.deeds-open span { background: linear-gradient(var(--deeds-pen), var(--deeds-pen)) 0 58% / 0 2px no-repeat; }
+.deeds-open.news span { animation: deeds-strike .7s .35s ease-out forwards; }
+@keyframes deeds-strike { to { background-size: 100% 2px; } }
+
+.deeds {
+  position: fixed; inset: 0; z-index: 70; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+  background: rgb(6 9 28 / .5); color: var(--deeds-ink);
+}
+.deeds::backdrop { background: none; }
+.deeds[open] { display: grid; place-items: center; }
+.deeds-page {
+  position: relative; box-sizing: border-box; width: min(460px, calc(100vw - 28px)); max-height: calc(100dvh - 36px); overflow-y: auto; overscroll-behavior: contain;
+  padding: 26px 26px 22px 54px; touch-action: pan-y;
+  --cell: 34px;
+  background:
+    linear-gradient(90deg, transparent 38px, rgb(196 60 60 / .55) 38px 39.5px, transparent 39.5px),
+    repeating-linear-gradient(transparent 0 calc(var(--cell) - 1px), var(--deeds-line) calc(var(--cell) - 1px) var(--cell)) local,
+    var(--deeds-paper);
+  font: 21px/var(--cell) var(--deeds-font);
+  transform: rotate(-.7deg); animation: deeds-in .35s cubic-bezier(.2, 1, .3, 1);
+}
+@keyframes deeds-in { from { transform: translateY(40px) rotate(2deg); opacity: 0; } }
+.deeds h2 { margin: 0 34px 0 0; font: inherit; font-size: 27px; line-height: var(--cell); }
+.deeds ul { margin: var(--cell) 0 0; padding: 0; list-style: none; }
+.deeds li span { background: linear-gradient(var(--deeds-pen), var(--deeds-pen)) 0 55% / 0 2px no-repeat; transition: background-size .5s; }
+.deeds li.ready { opacity: .62; }
+.deeds li.ready span { background-size: 100% 2px; }
+.deeds-again { margin: var(--cell) 0 0; min-height: var(--cell); padding: 0; border: 0; background: none; color: var(--deeds-pen); font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.deeds-close { position: absolute; right: 8px; top: 8px; width: 46px; height: 46px; border: 0; background: none; cursor: pointer; }
+.deeds-close::before, .deeds-close::after { content: ''; position: absolute; left: 12px; right: 12px; top: 22px; height: 2.5px; background: var(--deeds-ink); transform: rotate(44deg); }
+.deeds-close::after { transform: rotate(-47deg); }
+.deeds-open:focus-visible, .deeds button:focus-visible { outline: 2px solid var(--deeds-pen); outline-offset: -4px; }
+@media (prefers-reduced-motion: reduce) { .deeds-page, .deeds-open.news span { animation-duration: .01s; } }
+.deeds-page:focus { outline: 0; }

@@ -1,0 +1,75 @@
+@font-face { font-family: Kurale; src: url(fonts/kurale-cyrillic.woff2) format('woff2'); font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: Kurale; src: url(fonts/kurale-latin.woff2) format('woff2'); font-display: swap; unicode-range: U+0000-00FF; }
+@font-face { font-family: 'Marck Script'; src: url(fonts/marck-script-cyrillic.woff2) format('woff2'); font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+
+/* Листок из тетради в клетку, как у школьника. */
+:root {
+  --deeds-font: Kurale, Georgia, serif;
+  --deeds-paper: repeating-linear-gradient(90deg, rgb(92 112 181 / .2) 0 1px, transparent 1px 17px), #f3ead3;
+  --deeds-line: rgb(92 112 181 / .32);
+  --deeds-ink: #2b3270;
+  --deeds-pen: #c8372a;
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #1b2059;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: none;
+}
+#scene { position: fixed; inset: 0; height: 100dvh; opacity: 0; transition: opacity .7s ease-out; }
+#scene.ready { opacity: 1; }
+.plane { position: absolute; inset: 0; will-change: transform; pointer-events: none; }
+.plane canvas { position: absolute; }
+.reflection { position: fixed; z-index: 45; pointer-events: none; }
+.air { opacity: .95; }
+.ledge { position: fixed; pointer-events: none; }
+.over-toy { cursor: pointer; }
+
+#hint {
+  position: fixed;
+  z-index: 50;
+  left: 0; right: 0;
+  bottom: calc(env(safe-area-inset-bottom) + 60px);
+  margin: 0;
+  text-align: center;
+  font: clamp(17px, 2.5dvh, 27px)/1.1 Kurale, Georgia, serif;
+  color: #2b3270;
+  text-shadow: 0 0 6px #b7c6f0, 0 0 6px #b7c6f0, 0 0 12px #b7c6f0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .8s;
+}
+#hint.on { opacity: 1; }
+
+#home, #sound { position: fixed; z-index: 60; top: calc(env(safe-area-inset-top) + 8px); color: #c9d6f3; opacity: .72; transition: opacity .2s; text-shadow: 0 0 5px #1b2059, 0 0 10px #1b2059; }
+#home { left: calc(env(safe-area-inset-left) + 8px); padding: 12px 14px; font: 18px/1 Kurale, Georgia, serif; text-decoration: none; }
+#sound { right: calc(env(safe-area-inset-right) + 8px); width: 46px; height: 46px; padding: 11px; border: 0; background: none; cursor: pointer; }
+#sound svg { display: block; width: 24px; height: 24px; fill: currentColor; }
+#sound .cross, #sound[aria-pressed=false] .waves { display: none; }
+#sound[aria-pressed=false] .cross { display: block; }
+#home:hover, #sound:hover { opacity: 1; }
+#home:focus-visible, #sound:focus-visible { outline: 2px solid #ffd269; outline-offset: -4px; opacity: 1; }
+/* Телефон боком: снизу места только на кнопку, подсказка уходит в небо. */
+@media (max-height: 520px) {
+  #hint { bottom: auto; top: calc(env(safe-area-inset-top) + 12px); color: #f6e7c1; text-shadow: 0 0 6px #1b2059; }
+}
+#home, #sound, #hint, .deeds-open { transition: opacity .6s; }
+.show :is(#home, #sound, #hint, .deeds-open) { opacity: 0; pointer-events: none; }
+noscript { position: fixed; inset: 40% 24px auto; text-align: center; font: 20px Kurale, Georgia, serif; color: #f6e7c1; }
+
+/* Лёжа и на низком экране сугроб узкий: листок меньше, а на низком портретном подсказка на время занимает его место. */
+@media (max-height: 520px) {
+  .deeds-open { left: auto; right: calc(env(safe-area-inset-right) + 14px); bottom: calc(env(safe-area-inset-bottom) + 3px); min-height: 34px; padding: 5px 14px 6px; font-size: 15px; transform: rotate(-.6deg); }
+  .deeds-open:hover { transform: rotate(.4deg) scale(1.04); }
+}
+@media (orientation: portrait) and (max-height: 760px) {
+  #hint { bottom: calc(env(safe-area-inset-bottom) + 22px); }
+  #hint.on ~ .deeds-open { opacity: 0; pointer-events: none; }
+}
