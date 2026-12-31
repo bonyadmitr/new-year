@@ -1,7 +1,7 @@
-import { INK, blend, box, cut, fill, glow, hash, nick, noise, rgba } from './print.js?v=86015c65';
-import { frame } from './frame.js?v=86015c65';
-import { scenes } from './scenes.js?v=86015c65';
-import { cellRect } from './paint-far.js?v=86015c65';
+import { INK, blend, box, cut, fill, glow, hash, nick, noise, rgba } from './print.js?v=ba7f894e';
+import { frame } from './frame.js?v=ba7f894e';
+import { scenes } from './scenes.js?v=ba7f894e';
+import { cellRect } from './paint-far.js?v=ba7f894e';
 
 const LIGHTS = [['#ffd878', '#f7a844'], ['#ffcb62', '#ee8a35'], ['#ffe49c', '#ffbe5c'], ['#ffc05a', '#e8763a'], ['#ffdf8e', '#f2a24a']];
 /** Комнаты двигаются рывками, как в кукольном мультфильме; заодно это впятеро дешевле. */

@@ -1,5 +1,5 @@
-import { INK, TAU, hash } from './print.js?v=86015c65';
-import { more } from './scenes-more.js?v=86015c65';
+import { INK, TAU, hash } from './print.js?v=ba7f894e';
+import { more } from './scenes-more.js?v=ba7f894e';
 
 /**
  * Комнаты. Высота окна всегда 100, ширина W; ноль слева сверху.

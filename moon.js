@@ -1,4 +1,4 @@
-import { INK, TAU, blend, box, clamp, cut, dot, fill, glow, line, nick, patch, random, rgba } from './print.js?v=86015c65';
+import { INK, TAU, blend, box, clamp, cut, dot, fill, glow, line, nick, patch, random, rgba } from './print.js?v=ba7f894e';
 
 const AWAKE = 9;
 const FACE = '#8d7449';

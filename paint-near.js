@@ -1,6 +1,6 @@
-import { INK, TAU, blend, box, cut, fill, glow, grain, hash, hatch, line, nick, noise, random, rgba } from './print.js?v=86015c65';
-import { darkGlass, frame } from './frame.js?v=86015c65';
-import { portrait } from './cat.js?v=86015c65';
+import { INK, TAU, blend, box, cut, fill, glow, grain, hash, hatch, line, nick, noise, random, rgba } from './print.js?v=ba7f894e';
+import { darkGlass, frame } from './frame.js?v=ba7f894e';
+import { portrait } from './cat.js?v=ba7f894e';
 
 /** Снежная шапка: сверху бугры, снизу подтёки. */
 export function cap(ctx, x, y, w, thick, seed = x, color = INK.snow) {
@@ -197,12 +197,14 @@ export function paintHouses({ ctx }, L) {
       ctx.textBaseline = 'middle';
       ctx.fillText('17', px + s * 0.2, py + s * 0.54);
     }
-    if (tower && !L.low) {
+    if (L.portrait || (tower && !L.low)) {
       ctx.save();
-      ctx.translate(x + cw * 3.12, base - fh * 0.06);
+      // На телефоне понизу стоят ракета и магазин, поэтому писали из окна подъезда.
+      if (L.portrait) ctx.translate(x + cw * 2.07, base - fh * 2.2);
+      else ctx.translate(x + cw * 3.12, base - fh * 0.06);
       ctx.rotate(-0.05);
-      ctx.fillStyle = rgba(INK.cream, 0.72);
-      ctx.font = `${fh * 0.24}px "Marck Script", cursive`;
+      ctx.fillStyle = rgba(INK.cream, L.portrait ? 0.85 : 0.72);
+      ctx.font = `${L.portrait ? Math.min(fh * 0.3, cw * 0.29) : fh * 0.24}px "Marck Script", cursive`;
       ctx.fillText('Цой жив', 0, 0);
       ctx.restore();
     }
