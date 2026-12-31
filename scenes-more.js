@@ -1,5 +1,5 @@
-import { INK, TAU, clamp, ease, glow, hash } from './print.js?v=ba7f894e';
-import { DARK, MID, PALE, bottle, disk, fir, lampshade, person, poly, rect, steam, stroke, table } from './scenes.js?v=ba7f894e';
+import { INK, TAU, clamp, ease, glow, hash } from './print.js?v=0a5ce89f';
+import { DARK, MID, PALE, bottle, disk, fir, lampshade, person, poly, rect, steam, stroke, table } from './scenes.js?v=0a5ce89f';
 
 /** Ещё комнаты: игры и прочая жизнь этой ночью. Договор тот же, что в scenes.js. */
 const WINE = '#7a2a3d';

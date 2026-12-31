@@ -1,9 +1,10 @@
-import { INK, TAU, blend, clamp, glow, hash } from './print.js?v=ba7f894e';
-import { bulbSize } from './layout.js?v=ba7f894e';
+import { INK, TAU, blend, clamp, glow, hash } from './print.js?v=0a5ce89f';
+import { bulbSize } from './layout.js?v=0a5ce89f';
 
 const COLORS = ['#ff5a3c', '#ffc648', '#58c98a', '#6cb8ff'];
 /** В долях этажа: заданная в точках, на маленьком экране она растягивала бы провод до самого табло. */
 const GRAVITY = 22;
+const STEP = 1 / 60;
 /** Лампочек в секунду пробегает вспышка. */
 const WAVE = 15;
 
@@ -51,7 +52,7 @@ export class Garland {
     this.twigs = twigs.map((p, i) => Object.assign(p, { level: 0, color: COLORS[(i * 7) % 4] }));
     this.hand = null;
     this.wave = null;
-    for (let i = 0; i < 240; i++) this.step(1 / 60);
+    for (let i = 0; i < 240; i++) this.step(STEP);
   }
 
   get handle() { return this.cord[this.cord.length - 1]; }
@@ -122,6 +123,11 @@ export class Garland {
       b.speed += clamp(vx, -900, 900) * 0.012 * k;
       b.p.px -= clamp(vx, -900, 900) * 0.0016 * k;
     }
+  }
+
+  /** Шаг постоянный: с шагом в целый кадр провод при 30 кадрах в секунду провисал вдвое сильнее, до самого табло. */
+  update(dt) {
+    for (let i = Math.max(1, Math.round(dt / STEP)); i > 0; i--) this.step(STEP);
   }
 
   step(dt) {

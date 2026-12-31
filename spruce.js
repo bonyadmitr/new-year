@@ -1,5 +1,5 @@
-import { INK, TAU, blend, clamp, cut, dot, fill, hash, line, nick, patch, random, rgba, soft } from './print.js?v=ba7f894e';
-import { cap } from './paint-near.js?v=ba7f894e';
+import { INK, TAU, blend, clamp, cut, dot, fill, hash, line, nick, patch, random, rgba, soft } from './print.js?v=0a5ce89f';
+import { cap } from './paint-near.js?v=0a5ce89f';
 
 const TONES = ['#122444', '#1b4053', '#2b6167'];
 /** Ярусы от макушки к земле: настоящая ель растёт неровно, где-то ветки теснятся, где-то просвет. */

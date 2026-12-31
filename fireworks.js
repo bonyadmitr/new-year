@@ -1,4 +1,4 @@
-import { TAU, blend, clamp, glow, sheet } from './print.js?v=ba7f894e';
+import { TAU, blend, clamp, glow, sheet } from './print.js?v=0a5ce89f';
 
 /**
  * Приёмы из разбора салютов Google: хвосты из недостёртого кадра, сложение цвета,

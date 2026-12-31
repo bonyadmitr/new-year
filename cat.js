@@ -1,4 +1,4 @@
-import { INK, TAU, clamp, cut, dot, fill, line } from './print.js?v=ba7f894e';
+import { INK, TAU, clamp, cut, dot, fill, line } from './print.js?v=0a5ce89f';
 
 const AWAY = 75;
 const FUR = '#ef8a3a';

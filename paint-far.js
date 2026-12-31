@@ -1,4 +1,4 @@
-import { INK, TAU, blend, box, cut, fill, glow, grain, hash, hatch, nick, noise, random, rgba } from './print.js?v=ba7f894e';
+import { INK, TAU, blend, box, cut, fill, glow, grain, hash, hatch, nick, noise, random, rgba } from './print.js?v=0a5ce89f';
 
 /** Небо: три краски и тысячи следов резца, которые огибают луну. */
 export function paintSky({ ctx }, L) {

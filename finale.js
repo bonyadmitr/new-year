@@ -1,4 +1,4 @@
-import { hash } from './print.js?v=ba7f894e';
+import { hash } from './print.js?v=0a5ce89f';
 
 const STRIKES = 12;
 const FIRST = 0.9;

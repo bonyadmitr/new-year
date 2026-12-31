@@ -1,4 +1,4 @@
-import { INK, TAU, box, clamp, cut, dot, ease, fill, glow, hash, line, patch, rgba } from './print.js?v=ba7f894e';
+import { INK, TAU, box, clamp, cut, dot, ease, fill, glow, hash, line, patch, rgba } from './print.js?v=0a5ce89f';
 
 const HOME_FOR = 80;
 const PACE = 0.85;

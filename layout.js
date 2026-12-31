@@ -1,5 +1,5 @@
-import { clamp, random } from './print.js?v=ba7f894e';
-import { greeting, comingYear } from './pixels.js?v=ba7f894e';
+import { clamp, random } from './print.js?v=0a5ce89f';
+import { greeting, comingYear } from './pixels.js?v=0a5ce89f';
 
 /** На телефоне видно 22 комнаты из 45: каждый заход показывает другие, а поворот экрана - те же самые. */
 const SCENES = ['tree', 'cat', 'tv', 'dance', 'olivier', 'child', 'knit', 'guitar', 'moroz', 'stove', 'toast', 'jump', 'bulb', 'fish', 'phone', 'iron', 'hug', 'phyto',

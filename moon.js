@@ -1,4 +1,4 @@
-import { INK, TAU, blend, box, clamp, cut, dot, fill, glow, line, nick, patch, random, rgba } from './print.js?v=ba7f894e';
+import { INK, TAU, blend, box, clamp, cut, dot, fill, glow, line, nick, patch, random, rgba } from './print.js?v=0a5ce89f';
 
 const AWAKE = 9;
 const FACE = '#8d7449';
@@ -231,10 +231,15 @@ export class Troika {
     if (this.flight >= 1) this.flight = -1;
   }
 
-  draw(ctx) {
+  /** Подарки дальше линии y: идущий по двору человек проходит перед ними. */
+  drawBehind(ctx, y) {
+    for (const g of this.gifts) if (g.gy < y) this.gift(ctx, g);
+  }
+
+  draw(ctx, y = -Infinity) {
     for (const d of this.dust) dot(ctx, d.x, d.y + d.t * 9, d.r * (1 - d.t / 1.6), INK.gold);
     if (this.flight >= 0) this.sleigh(ctx);
-    for (const g of this.gifts) this.gift(ctx, g);
+    for (const g of this.gifts) if (g.gy >= y) this.gift(ctx, g);
     for (const b of this.bits) {
       ctx.globalAlpha = Math.min(1, (7 - b.t) * 2);
       dot(ctx, b.x, b.y - b.r, b.r * 1.12, INK.ink);

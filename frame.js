@@ -1,4 +1,4 @@
-import { INK, blend, box, fill, hash, nick, rgba } from './print.js?v=ba7f894e';
+import { INK, blend, box, fill, hash, nick, rgba } from './print.js?v=0a5ce89f';
 
 /** Переплёт рисуется и на тёмном окне, и поверх горящего: он всегда ближе комнаты. */
 export function frame(ctx, w, lit) {

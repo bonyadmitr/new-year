@@ -1,4 +1,4 @@
-import { INK, TAU, clamp, cut, fill, glow, hash, hatch, nick, patch, random, rgba } from './print.js?v=ba7f894e';
+import { INK, TAU, clamp, cut, fill, glow, hash, hatch, nick, patch, random, rgba } from './print.js?v=0a5ce89f';
 
 const COLS = 26;
 const ROWS = 9;

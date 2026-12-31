@@ -1,4 +1,4 @@
-import { strike } from './bell.js?v=ba7f894e';
+import { strike } from './bell.js?v=0a5ce89f';
 
 const TOLL_RATE = 44100;
 
